@@ -1,0 +1,1 @@
+Simple and easy **django-db-multitenant**
