@@ -1,9 +1,11 @@
 ### Let's do it
 
 **1.** You need install **django-db-multitenant** for this you can use the terminal and using **pip**:
+
 `pip install django-db-multitenant`
 
 **2.** Add your custom mapper in this case i'm going to show you an example to MySQL:
+
 `from db_multitenant import mapper`
 
 `class TenantMapper(mapper.TenantMapper):`
@@ -19,22 +21,27 @@
         `return 'example-%s' % tenant_name`
 
 in this step i suggest use a method for get the Absolute **URL** and then use **split** to get **REAL TENANT** example, if my url is "_localhost/myclient1_":
+
 `    def get_db_name(self, request, tenant_name):`
         `result = request.get_full_path().split('/')`
         `print result #this maybe return something like this ['localhost', 'myclient1']`
         `return result[1] #here say to Tenant use the myclient1`
+
 the same for _get_cache_prefix_ .
 
 **3.** Add MULTITENANT_MAPPER_CLASS on settings.py:
+
 **MULTITENANT_MAPPER_CLASS = 'myapp.mapper.TenantMapper'**
 
 **4.-** Add _MIDDLEWARE_CLASSES_ in settings.py as the first middleware of the list:
+
 `MIDDLEWARE = [`
     `'db_multitenant.middleware.MultiTenantMiddleware',`
     `....`
 `]`
 
 **5.-** Change _database backend_ in settings.py:
+
 
 `DATABASES = {`
     `'default': {`
@@ -45,6 +52,7 @@ the same for _get_cache_prefix_ .
 `}`
 
 **6.-** Add Cache in settings.py:
+
 `CACHES = {`
   `'default' : {`
         `'LOCATION': '127.0.0.1:11211',`
@@ -54,14 +62,17 @@ the same for _get_cache_prefix_ .
 `}`
 
 **7.-** Little Hack add this at the end of file settings.py:
+
 `from db_multitenant.utils import update_from_env`
 `update_from_env(database_settings=DATABASES['default'],`
     `cache_settings=CACHES['default'])`
 
 **8.-** Migrate on the termina type this(name of DB for each client):
+
 **TENANT_DATABASE_NAME=myclient1_db./manage.py migrate**
 
 **9.-** Runnig to start and test type this on your terminal:
+
 TENANT_DATABASE_NAME=myclient1_db ./manage.py runserver
 
 _that's all folks_
